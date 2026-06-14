@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Claude RTL Fix",
+  "version": "1.0.0",
+  "description": "تشخیص خودکار متن فارسی/عربی در پاسخ‌های Claude و راست‌چین کردن آن‌ها",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://claude.ai/*",
+    "https://*.claude.ai/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://*.claude.ai/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "Claude RTL Fix",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

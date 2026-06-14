@@ -1,0 +1,36 @@
+/* Claude RTL Fix - استایل‌های راست‌چین */
+
+.claude-rtl-fix {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: plaintext;
+}
+
+/* تنظیم لیست‌ها در حالت RTL */
+.claude-rtl-fix ul,
+.claude-rtl-fix ol {
+  padding-right: 1.5em;
+  padding-left: 0;
+}
+
+/* فونت‌های مناسب برای متن فارسی (اختیاری - اگر در سیستم موجود باشند) */
+.claude-rtl-fix {
+  font-family: 'Vazirmatn', 'Vazir', 'IRANSans', 'Tahoma', system-ui, -apple-system,
+    sans-serif;
+  line-height: 1.85;
+}
+
+/* کدهای inline داخل متن RTL باید LTR بمانند */
+.claude-rtl-fix code,
+.claude-rtl-fix kbd,
+.claude-rtl-fix samp {
+  direction: ltr;
+  unicode-bidi: embed;
+  display: inline-block;
+  font-family: ui-monospace, 'SF Mono', Monaco, 'Cascadia Code', monospace;
+}
+
+/* لینک‌ها داخل متن RTL */
+.claude-rtl-fix a {
+  unicode-bidi: plaintext;
+}
